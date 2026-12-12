@@ -77,7 +77,7 @@ i,.eq,.ctl,output,svg text{font-family:LM,serif}
 <h2 id="it">Deux pièces, une droite !</h2>
 <p><b>But :</b> collecter les pièces.</p>
 <p><b>Points :</b></p>
-<ul><li>5 points par pièce</li><li>+10 points pour la rapidité (moins de 15 secondes)</li><li>+10 points si la solution est trouvée sans tâtonner, avec le minimum de clics</li></ul>
+<ul><li>5 points par pièce</li><li>+10 points pour la rapidité (moins de 25 secondes)</li><li>+10 points si la solution est trouvée sans tâtonner, avec le minimum de clics</li></ul>
 <p><b>Deux modes de jeu :</b></p>
 <ul><li><b>Classique</b> pour progresser, avec des questions de plus en plus difficiles</li><li><b>Jeu</b> pour avoir des pièces placées au hasard</li></ul>
 <div class="go"><button id="go">Commencer</button></div>
@@ -118,7 +118,7 @@ function advance(){
 }
 function solve(){
   done=true; count++;
-  const fast=Date.now()-start<15000;
+  const fast=Date.now()-start<25000;
   const [[x1,y1],[x2,y2]]=coins;
   const [a,b]=red(y2-y1,x2-x1), [c,e]=red(y1*(x2-x1)-x1*(y2-y1),x2-x1);
   const eff=clicks<=Math.abs(a)+b-1+Math.abs(c)+e-1;
