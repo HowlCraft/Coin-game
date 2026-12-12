@@ -49,6 +49,8 @@ main{max-width:420px;padding:8px}h1{font-size:1.4rem}p{font-size:.9rem;margin:0 
 .go button{width:100%;background:var(--ink);color:var(--paper);font-size:1.3rem}
 i,.eq,.ctl,output,svg text{font-family:LM,serif}
 #intro h2,h1{font-family:NUM,LS,sans-serif}
+.grp>b{white-space:nowrap}
+@media (max-width:360px){.ctl{gap:8px}.st{gap:2px}.st button{width:36px}output{min-width:1.6em}}
 </style>
 </head>
 <body>
@@ -98,7 +100,7 @@ function randomCoins(){
     const x1=rand(8),y1=rand(5),x2=rand(8),y2=rand(5);
     if(x1===x2)continue;
     const [a,b]=red(y2-y1,x2-x1), [c,e]=red(y1*(x2-x1)-x1*(y2-y1),x2-x1);
-    if(Math.abs(a)<=12&&b<=8&&Math.abs(c)<=12&&e<=8)return [x1,y1,x2,y2];
+    if((a||c)&&Math.abs(a)<=12&&b<=8&&Math.abs(c)<=12&&e<=8)return [x1,y1,x2,y2];
   }
 }
 function newRound(){
@@ -146,7 +148,7 @@ function draw(){
   s+=`<path clip-path="url(#c)" d="M${X(-8)} ${Y(-8*m+k)}L${X(8)} ${Y(8*m+k)}" stroke="var(--line)" stroke-width="2.5"/>`+dots;
   $('g').innerHTML=s;
   const t=x=>String(x).replace('-','−'), f=(a,b)=>a&&b>1?a+'/'+b:t(a/b);
-  $('eq').innerHTML=`<i>y</i> = ${t(f(n,d))}<i>x</i> ${p<0?'−':'+'} ${f(Math.abs(p),q)}`;
+  $('eq').innerHTML=`<i>y</i> = ${n===d?'':n===-d?'−':t(f(n,d))}<i>x</i> ${p<0?'−':'+'} ${f(Math.abs(p),q)}`;
   for(const key in v)$(key).textContent=t(v[key]);
   if(hits==2&&!done)solve();
   $('pden').hidden=mode==='classic';
